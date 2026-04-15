@@ -1,0 +1,17 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+streamlit = ">=1.32.0"
+PyGithub = ">=2.1.1"
+python-dotenv = ">=1.0.0"
+groq = ">=0.9.0"
+
+[dev-packages]
+pytest = ">=8.0.0"
+ruff = ">=0.3.0"
+
+[requires]
+python_version = "3.13"
