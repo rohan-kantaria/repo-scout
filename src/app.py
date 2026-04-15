@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import streamlit as st
 from dotenv import load_dotenv
 from src.github_client import fetch_repo_data
+from src.summarizer import summarize_readme
+from src.insights import generate_insights
 from src.utils import parse_github_url
 
 load_dotenv()
@@ -49,6 +51,18 @@ if analyze_clicked:
     readme = data["readme"]
     languages = data["languages"]
 
+    with st.spinner("Generating AI summary and insights..."):
+        try:
+            summary = summarize_readme(readme)
+            insights = generate_insights(metadata, readme)
+        except EnvironmentError as exc:
+            st.error(str(exc))
+            st.stop()
+        except Exception as exc:
+            st.error(f"AI generation error: {exc}")
+            st.stop()
+
+    # --- Report Card ---
     st.subheader(metadata["full_name"])
     if metadata["description"]:
         st.write(metadata["description"])
@@ -57,10 +71,16 @@ if analyze_clicked:
     col1.metric("Stars", f"{metadata['stars']:,}")
     col2.metric("Forks", f"{metadata['forks']:,}")
     col3.metric("Open Issues", f"{metadata['open_issues']:,}")
+    st.caption(f"Last pushed: {str(metadata['pushed_at'])[:10]}")
 
-    st.caption(f"Last pushed: {metadata['pushed_at'][:10]}")
+    st.divider()
 
-    st.subheader("Languages")
+    st.subheader("Summary")
+    st.write(summary)
+
+    st.divider()
+
+    st.subheader("Tech Stack")
     if languages:
         total_bytes = sum(languages.values())
         for lang, count in sorted(languages.items(), key=lambda x: -x[1]):
@@ -69,8 +89,9 @@ if analyze_clicked:
     else:
         st.write("No language data available.")
 
-    st.subheader("README (raw)")
-    if readme:
-        st.text_area("README content", readme[:3000], height=300)
-    else:
-        st.warning("This repository has no README.")
+    st.divider()
+
+    st.subheader("AI Insights")
+    for bullet in insights:
+        st.markdown(f"- {bullet}")
+    st.caption("⚠️ AI-generated insights may not be fully accurate. Verify important claims independently.")
