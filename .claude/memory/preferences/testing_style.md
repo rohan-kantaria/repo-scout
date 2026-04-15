@@ -1,20 +1,20 @@
 ---
-name: Testing Style
-description: Test framework, TDD conventions, and fixture patterns for this project
+name: Testing Style Preferences
+description: How tests should be written for this project
 type: user
 ---
 
 ## Framework
-[Filled by /create-prd — e.g., pytest for Python / Jest + supertest for Node.js / go test for Go]
+pytest
 
 ## Test Command
 ```bash
-[e.g., pytest tests/ -v --tb=short]
+pytest tests/ -v --tb=short
 ```
 
 ## File Naming
 - Test files: `tests/test_<module_name>.py`
-- Test functions: `test_<what_it_does>_<condition>` (e.g., `test_create_task_with_missing_title_returns_422`)
+- Test functions: `test_<what_it_does>_<condition>` (e.g., `test_fetch_readme_returns_content_for_valid_repo`)
 
 ## TDD Rules
 1. Write the test FIRST — run it to confirm it fails before implementing
@@ -26,12 +26,13 @@ type: user
 ## What to Test
 - Happy path: the expected successful case
 - One failure case: what happens when input is wrong or missing
-- Boundary: edge values (empty string, zero, None, max length)
+- Boundary: edge values (empty string, None, invalid URL format)
 
 ## What NOT to Test
 - Private implementation details (internals that could change)
-- Framework behavior (e.g., don't test that FastAPI handles JSON parsing)
-- Third-party library behavior
+- GitHub API or Groq SDK behavior (third-party)
+- Streamlit rendering logic
 
 ## Fixture Patterns
-[Filled by /create-prd — e.g., use pytest fixtures for database setup/teardown, not global state]
+Use pytest fixtures for shared setup (e.g., mock GitHub API responses, mock Groq client).
+Prefer `monkeypatch` or `unittest.mock.patch` to mock external API calls — never make real API calls in tests.

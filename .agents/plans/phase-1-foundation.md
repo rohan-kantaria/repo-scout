@@ -454,7 +454,7 @@ if analyze_clicked:
         st.warning("This repository has no README.")
 ```
 
-- [ ] Launch dev server and verify manually:
+- [x] Launch dev server and verify manually:
 ```bash
 streamlit run src/app.py
 ```
@@ -480,7 +480,7 @@ git commit -m "feat: add Streamlit skeleton app with raw GitHub data display"
 **Files:**
 - Modify: `.gitignore`
 
-- [ ] Write the failing test:
+- [x] Write the failing test:
 ```python
 # tests/test_env.py
 import os
@@ -499,42 +499,42 @@ def test_groq_api_key_loaded_from_env():
         assert key == "gsk_test_key"
 ```
 
-- [ ] Run test — confirm it fails:
+- [x] Run test — confirm it fails:
 ```bash
 pipenv run pytest tests/test_env.py -v
 ```
 Expected: FAIL — `ImportError` or file not found
 
-- [ ] Implement — ensure `.env` is gitignored:
+- [x] Implement — ensure `.env` is gitignored:
 ```bash
 grep -q "^\.env$" .gitignore || echo ".env" >> .gitignore
 ```
 
-- [ ] Create your local `.env` from the example (do NOT commit this file):
+- [x] Create your local `.env` from the example (do NOT commit this file):
 ```bash
 cp .env.example .env
 # Then edit .env and fill in your GITHUB_TOKEN and GROQ_API_KEY
 ```
 
-- [ ] Run test — confirm it passes:
+- [x] Run test — confirm it passes:
 ```bash
 pipenv run pytest tests/test_env.py -v
 ```
 Expected: PASS (2/2)
 
-- [ ] Run full test suite:
+- [x] Run full test suite:
 ```bash
 pipenv run pytest tests/ -v --tb=short
 ```
 Expected: All tests pass
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add .gitignore tests/test_env.py
 git commit -m "chore: ensure .env is gitignored and add env loading tests"

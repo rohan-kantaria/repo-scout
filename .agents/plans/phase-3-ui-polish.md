@@ -25,7 +25,7 @@
 - Create: `src/error_handler.py`
 - Create: `tests/test_error_handler.py`
 
-- [ ] Write the failing tests:
+- [x] Write the failing tests:
 ```python
 # tests/test_error_handler.py
 from unittest.mock import MagicMock
@@ -66,13 +66,13 @@ def test_value_error_returns_url_message():
     assert "url" in result.lower() or "invalid" in result.lower()
 ```
 
-- [ ] Run test — confirm it fails:
+- [x] Run test — confirm it fails:
 ```bash
 pipenv run pytest tests/test_error_handler.py -v
 ```
 Expected: FAIL — `ImportError: cannot import name 'classify_github_error' from 'src.error_handler'`
 
-- [ ] Implement:
+- [x] Implement:
 ```python
 # src/error_handler.py
 from github import GithubException
@@ -109,19 +109,19 @@ def classify_value_error(exc: ValueError) -> str:
     )
 ```
 
-- [ ] Run test — confirm it passes:
+- [x] Run test — confirm it passes:
 ```bash
 pipenv run pytest tests/test_error_handler.py -v
 ```
 Expected: PASS (5/5)
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/error_handler.py tests/test_error_handler.py
 git commit -m "feat: add GitHub error classification helper with rate limit and auth messages"
@@ -137,7 +137,7 @@ git commit -m "feat: add GitHub error classification helper with rate limit and 
 
 > Note: Streamlit UI state is validated manually by running the dev server.
 
-- [ ] Implement — update the top of `src/app.py` to add session state initialization and disabled button logic:
+- [x] Implement — update the top of `src/app.py` to add session state initialization and disabled button logic:
 ```python
 # src/app.py
 import os
@@ -270,7 +270,7 @@ if st.session_state.analyzing:
     )
 ```
 
-- [ ] Launch dev server and verify:
+- [x] Launch dev server and verify:
 ```bash
 streamlit run src/app.py
 ```
@@ -280,13 +280,13 @@ Expected:
   - Pasting `https://gitlab.com/foo/bar` → clear URL error message
   - Pasting `https://github.com/this-user-does-not-exist-xyz/repo` → clear "not found / private repo" message
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/app.py
 git commit -m "feat: add session state button disable and per-section error handling"
@@ -302,7 +302,7 @@ git commit -m "feat: add session state button disable and per-section error hand
 
 > Note: Styling is validated manually via the dev server.
 
-- [ ] Implement — insert custom CSS and wrap the report card in a styled container. Replace the report card section in `src/app.py` (after `st.session_state.analyzing = False`) with:
+- [x] Implement — insert custom CSS and wrap the report card in a styled container. Replace the report card section in `src/app.py` (after `st.session_state.analyzing = False`) with:
 ```python
     # --- Custom CSS ---
     st.markdown("""
@@ -375,19 +375,19 @@ git commit -m "feat: add session state button disable and per-section error hand
         st.markdown("</div>", unsafe_allow_html=True)
 ```
 
-- [ ] Launch dev server and verify:
+- [x] Launch dev server and verify:
 ```bash
 streamlit run src/app.py
 ```
 Expected: Report card has a light gray background with rounded corners; repo name is a clickable link; metrics show emoji icons; all three sections (Summary, Tech Stack, AI Insights) are clearly delineated.
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/app.py
 git commit -m "feat: add styled report card layout with custom CSS and emoji section headers"

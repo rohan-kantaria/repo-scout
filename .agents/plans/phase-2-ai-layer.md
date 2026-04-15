@@ -25,7 +25,7 @@
 - Create: `src/groq_client.py`
 - Create: `tests/test_groq_client.py`
 
-- [ ] Write the failing tests:
+- [x] Write the failing tests:
 ```python
 # tests/test_groq_client.py
 import os
@@ -63,13 +63,13 @@ def test_chat_raises_when_api_key_missing():
             chat(system="test", user="test")
 ```
 
-- [ ] Run test — confirm it fails:
+- [x] Run test — confirm it fails:
 ```bash
 pipenv run pytest tests/test_groq_client.py -v
 ```
 Expected: FAIL — `ImportError: cannot import name 'chat' from 'src.groq_client'`
 
-- [ ] Implement:
+- [x] Implement:
 ```python
 # src/groq_client.py
 import os
@@ -102,19 +102,19 @@ def chat(system: str, user: str, model: str = MODEL, max_tokens: int = MAX_TOKEN
     return completion.choices[0].message.content
 ```
 
-- [ ] Run test — confirm it passes:
+- [x] Run test — confirm it passes:
 ```bash
 pipenv run pytest tests/test_groq_client.py -v
 ```
 Expected: PASS (2/2)
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/groq_client.py tests/test_groq_client.py
 git commit -m "feat: add Groq chat client with API key validation"
@@ -129,7 +129,7 @@ git commit -m "feat: add Groq chat client with API key validation"
 - Create: `src/summarizer.py`
 - Create: `tests/test_summarizer.py`
 
-- [ ] Write the failing tests:
+- [x] Write the failing tests:
 ```python
 # tests/test_summarizer.py
 import pytest
@@ -180,13 +180,13 @@ def test_summarize_readme_returns_fallback_for_short_content():
     assert len(result) > 0
 ```
 
-- [ ] Run test — confirm it fails:
+- [x] Run test — confirm it fails:
 ```bash
 pipenv run pytest tests/test_summarizer.py -v
 ```
 Expected: FAIL — `ImportError: cannot import name 'summarize_readme' from 'src.summarizer'`
 
-- [ ] Implement:
+- [x] Implement:
 ```python
 # src/summarizer.py
 from src.groq_client import chat
@@ -221,19 +221,19 @@ def summarize_readme(readme: str | None) -> str:
     return chat(system=SYSTEM_PROMPT, user=user_message)
 ```
 
-- [ ] Run test — confirm it passes:
+- [x] Run test — confirm it passes:
 ```bash
 pipenv run pytest tests/test_summarizer.py -v
 ```
 Expected: PASS (4/4)
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/summarizer.py tests/test_summarizer.py
 git commit -m "feat: implement README summarization with Groq/Llama and truncation guard"
@@ -248,7 +248,7 @@ git commit -m "feat: implement README summarization with Groq/Llama and truncati
 - Create: `src/insights.py`
 - Create: `tests/test_insights.py`
 
-- [ ] Write the failing tests:
+- [x] Write the failing tests:
 ```python
 # tests/test_insights.py
 import pytest
@@ -292,13 +292,13 @@ def test_generate_insights_parses_bullet_lines():
     assert result[0] == "First insight"
 ```
 
-- [ ] Run test — confirm it fails:
+- [x] Run test — confirm it fails:
 ```bash
 pipenv run pytest tests/test_insights.py -v
 ```
 Expected: FAIL — `ImportError: cannot import name 'generate_insights' from 'src.insights'`
 
-- [ ] Implement:
+- [x] Implement:
 ```python
 # src/insights.py
 from src.groq_client import chat
@@ -360,19 +360,19 @@ def generate_insights(metadata: dict, readme: str | None) -> list[str]:
     return bullets if bullets else [response.strip()]
 ```
 
-- [ ] Run test — confirm it passes:
+- [x] Run test — confirm it passes:
 ```bash
 pipenv run pytest tests/test_insights.py -v
 ```
 Expected: PASS (3/3)
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/insights.py tests/test_insights.py
 git commit -m "feat: implement AI-generated qualitative insights with metadata context"
@@ -388,7 +388,7 @@ git commit -m "feat: implement AI-generated qualitative insights with metadata c
 
 > Note: Streamlit UI changes are validated by running the dev server manually.
 
-- [ ] Implement — replace `src/app.py` with the AI-wired version:
+- [x] Implement — replace `src/app.py` with the AI-wired version:
 ```python
 # src/app.py
 import os
@@ -481,25 +481,25 @@ if analyze_clicked:
     st.caption("⚠️ AI-generated insights may not be fully accurate. Verify important claims independently.")
 ```
 
-- [ ] Launch dev server and verify manually:
+- [x] Launch dev server and verify manually:
 ```bash
 streamlit run src/app.py
 ```
 Expected: Paste `https://github.com/psf/requests` → click Analyze → report card shows Summary section, Tech Stack with percentages, and AI Insights bullets.
 
-- [ ] Run full test suite:
+- [x] Run full test suite:
 ```bash
 pipenv run pytest tests/ -v --tb=short
 ```
 Expected: All tests pass
 
-- [ ] Run lint:
+- [x] Run lint:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add src/app.py
 git commit -m "feat: wire AI summary and insights into Streamlit report card"
