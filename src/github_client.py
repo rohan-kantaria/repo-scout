@@ -49,4 +49,4 @@ def get_language_stats(owner: str, repo: str, token: str | None = None) -> dict:
     """
     g = _get_github_client(token)
     r = g.get_repo(f"{owner}/{repo}")
-    return r.get_languages()
+    return {lang: int(count) for lang, count in r.get_languages().items()}
