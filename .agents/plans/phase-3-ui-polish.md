@@ -401,19 +401,19 @@ git commit -m "feat: add styled report card layout with custom CSS and emoji sec
 **Files:**
 - No new files — this is a verification step
 
-- [ ] Run full test suite:
+- [x] Run full test suite:
 ```bash
 pipenv run pytest tests/ -v --tb=short
 ```
 Expected: All tests pass with no failures
 
-- [ ] Run lint on entire codebase:
+- [x] Run lint on entire codebase:
 ```bash
 pipenv run ruff check . --fix
 ```
 Expected: no errors
 
-- [ ] Manual acceptance test — launch dev server:
+- [x] Manual acceptance test — launch dev server:
 ```bash
 streamlit run src/app.py
 ```
@@ -428,7 +428,7 @@ Verify each criterion:
   7. Clear the input and click Analyze → "Please enter a URL" error (does not crash)
   8. All three features render correctly
 
-- [ ] Commit:
+- [x] Commit:
 ```bash
 git add .
 git commit -m "test: verify full acceptance criteria pass across all three phases"
