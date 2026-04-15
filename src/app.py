@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import streamlit as st
 from dotenv import load_dotenv
-from src.github_client import get_repo_metadata, get_readme_content, get_language_stats
+from src.github_client import fetch_repo_data
 from src.utils import parse_github_url
 
 load_dotenv()
@@ -40,12 +40,14 @@ if analyze_clicked:
 
     with st.spinner("Fetching repository data..."):
         try:
-            metadata = get_repo_metadata(owner, repo, token=token)
-            readme = get_readme_content(owner, repo, token=token)
-            languages = get_language_stats(owner, repo, token=token)
+            data = fetch_repo_data(owner, repo, token=token)
         except Exception as exc:
             st.error(f"GitHub API error: {exc}")
             st.stop()
+
+    metadata = data["metadata"]
+    readme = data["readme"]
+    languages = data["languages"]
 
     st.subheader(metadata["full_name"])
     if metadata["description"]:
