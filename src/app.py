@@ -1,4 +1,11 @@
 import os
+import sys
+from pathlib import Path
+
+# Ensure project root is on sys.path so `src.*` imports work when Streamlit
+# runs this file directly (Streamlit adds src/ to sys.path, not the root).
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 import streamlit as st
 from dotenv import load_dotenv
 from src.github_client import get_repo_metadata, get_readme_content, get_language_stats
